@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --k-bg: #F4F4F0;
+  --k-concrete: #F4F4F0;
+  --k-accent: #CCFF00;
+  --k-accent-hover: #D8FF33;
+  --k-accent-ink: #0A0A0A;
+  --k-accent-dark: #CCFF00;
+  --k-pitch: #0A0A0A;
+  --k-charcoal: #161616;
+  --k-grid: rgba(10, 10, 10, 0.08);
+  --k-hairline: rgba(10, 10, 10, 0.14);
+  --k-crosshair: rgba(10, 10, 10, 0.35);
+  --k-tint: rgba(204, 255, 0, 0.24);
+  --k-shoe-shadow: drop-shadow(0 32px 40px rgba(10, 10, 10, 0.28));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: 'IBM Plex Mono', monospace;
+  background-color: var(--k-bg);
+  color: var(--k-pitch);
+  overflow-x: clip;
+  transition: background-color 220ms ease, color 180ms ease;
+}
+
+.font-anton {
+  font-family: 'Anton', sans-serif;
+}
+
+.studio-grid-bg {
+  background-color: var(--k-bg);
+  background-image:
+    linear-gradient(to right, var(--k-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--k-grid) 1px, transparent 1px);
+  background-size: 25% 25%;
+  transition: background-color 220ms ease;
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--k-hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--k-hairline);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--k-hairline);
+}

@@ -1,0 +1,260 @@
+import React, { useEffect, useRef } from 'react';
+import {
+  AVAILABLE_SIZES,
+  STUDIO_EDITIONS,
+  StudioEdition,
+  StudioEditionId,
+  UsSize,
+} from '../data/kinetikData';
+
+interface HeroStageProps {
+  selectedSize: UsSize;
+  onSelectSize: (size: UsSize) => void;
+  activeEdition: StudioEdition;
+  onSelectEdition: (id: StudioEditionId) => void;
+  onReserve: () => void;
+}
+
+const Crosshair: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    className={`w-5 h-5 pointer-events-none transition-colors duration-200 ${className}`}
+    style={{ color: 'var(--k-crosshair)' }}
+    stroke="currentColor"
+    strokeWidth="1.2"
+  >
+    <line x1="12" y1="2" x2="12" y2="22" />
+    <line x1="2" y1="12" x2="22" y2="12" />
+  </svg>
+);
+
+export const HeroStage: React.FC<HeroStageProps> = ({
+  selectedSize,
+  onSelectSize,
+  activeEdition,
+  onSelectEdition,
+  onReserve,
+}) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const typeRef = useRef<HTMLDivElement>(null);
+  const shoeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    let rafId = 0;
+    let targetMX = 0;
+    let targetMY = 0;
+    let curMX = 0;
+    let curMY = 0;
+    let curProgress = 0;
+
+    const handleMove = (e: PointerEvent) => {
+      if (e.pointerType === 'coarse') return;
+      targetMX = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+      targetMY = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+    };
+
+    const tick = () => {
+      curMX += (targetMX - curMX) * 0.08;
+      curMY += (targetMY - curMY) * 0.08;
+
+      if (sectionRef.current) {
+        const rect = sectionRef.current.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        const raw = Math.max(0, Math.min(1, -rect.top / scrollable));
+        curProgress += (raw - curProgress) * 0.14;
+      }
+
+      // Plane 2: Midground wordmark drifts at 0.4x relative scroll speed
+      if (typeRef.current) {
+        const typeY = -curProgress * 32 + curMY * 8;
+        const typeScale = 1 - curProgress * 0.04;
+        typeRef.current.style.transform = `translate3d(${(curMX * -8).toFixed(2)}px, ${typeY.toFixed(2)}px, 0) scale(${typeScale.toFixed(4)})`;
+      }
+
+      // Plane 3: Foreground hero shoe scales & rotates at 0.9x speed + 3D mouse tilt
+      if (shoeRef.current) {
+        const shoeY = curProgress * 8 + curMY * 16;
+        const shoeScale = 1 + curProgress * 0.09;
+        const shoeRotZ = -curProgress * 6;
+        const rotY = curMX * 11;
+        const rotX = -curMY * 8;
+        shoeRef.current.style.transform = `perspective(1100px) translate3d(${(curMX * 22).toFixed(2)}px, ${shoeY.toFixed(2)}px, 0) scale(${shoeScale.toFixed(4)}) rotateZ(${shoeRotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', handleMove, { passive: true });
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <section
+      id="drops"
+      ref={sectionRef}
+      className="relative h-[200vh] w-full bg-[var(--k-bg)] hairline-b transition-colors duration-200"
+    >
+      {/* Sticky Full-Viewport 2.5D Studio Stage */}
+      <div className="sticky top-0 h-[100svh] w-full studio-grid-bg overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 pt-24 pb-6 sm:pb-8">
+        {/* Plane 1: Architectural Grid Registration Crosshairs */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <Crosshair className="absolute top-[24%] left-[24.3%]" />
+          <Crosshair className="absolute top-[24%] right-[24.3%]" />
+          <Crosshair className="absolute bottom-[34%] sm:bottom-[24%] left-[24.3%]" />
+          <Crosshair className="absolute bottom-[34%] sm:bottom-[24%] right-[24.3%]" />
+        </div>
+
+        {/* Top Spacer + Micro Coordinate Stamp */}
+        <div className="relative z-10 w-full flex justify-end pt-3 sm:pt-4">
+          <p className="text-[11px] sm:text-xs font-medium tracking-[0.12em] text-[#0A0A0A]/80 text-right">
+            SYSTEM 04 // ORBIT ARCHIVE // 47.3763° N, 8.5417° E
+          </p>
+        </div>
+
+        {/* Center Stage: Plane 2 Giant Type Behind Plane 3 Foreground Sneaker */}
+        <div className="relative flex-1 flex items-center justify-center my-auto">
+          {/* Plane 2: Edge-to-Edge Anton Wordmark (z-10) */}
+          <div
+            ref={typeRef}
+            className="relative z-10 w-full flex items-center justify-center will-change-transform select-none"
+          >
+            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(4.6rem,23vw,6.8rem)] sm:text-[clamp(5.5rem,16.5vw,17.5rem)] leading-[0.85] tracking-[-0.02em] text-center sm:whitespace-nowrap">
+              <span className="block sm:inline">WALK </span>
+              <span className="block sm:inline">LOUDER</span>
+            </h1>
+          </div>
+
+          {/* Plane 3: Foreground Orbit-04 Sneaker Overlapping Front of Letters (z-20) */}
+          <div
+            ref={shoeRef}
+            className="pointer-events-none absolute z-20 w-[82vw] max-w-[620px] sm:w-[58vw] sm:max-w-[720px] lg:w-[45vw] lg:max-w-[740px] aspect-[4/3] flex items-center justify-center will-change-transform"
+          >
+            <img
+              src="/assets/sneaker-orbit-hero.png"
+              alt="KINETIK Orbit-04 metallic chrome and acid-lime running sneaker"
+              className="w-full h-full object-contain select-none transition-[filter] duration-200"
+              style={{
+                filter: activeEdition.shoeFilter,
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Plane 4: Bottom HUD Spec Block + Colorway Edition Selector + Size HUD + Reserve CTA */}
+        <div className="relative z-30 w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5">
+          <div className="space-y-1 shrink-0">
+            <h2 className="text-sm sm:text-base font-bold tracking-[0.06em] text-[#0A0A0A]">
+              KINETIK ORBIT-04
+            </h2>
+            <p className="text-[12px] sm:text-xs font-medium tracking-[0.08em] text-[#0A0A0A]/80">
+              LIMITED 500 PAIRS // 310G TECHNICAL SHELL
+            </p>
+            <p className="text-[12px] sm:text-xs font-medium tracking-[0.08em] text-[#0A0A0A]/70">
+              {activeEdition.subSpec}
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start lg:items-end gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={onReserve}
+              className="bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-xs sm:text-sm tracking-[0.1em] px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl border border-[#0A0A0A] shadow-[0_8px_20px_rgba(10,10,10,0.12)] transition-colors duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+            >
+              RESERVE PAIR — $185
+            </button>
+
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center lg:justify-end gap-2 sm:gap-3">
+              {/* Studio Colorway / Edition Selector */}
+              <div
+                role="radiogroup"
+                aria-label="Select studio colorway edition"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {STUDIO_EDITIONS.map((edition) => {
+                  const active = edition.id === activeEdition.id;
+                  return (
+                    <button
+                      key={edition.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => onSelectEdition(edition.id)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-[0.06em] border transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
+                        active
+                          ? 'border-[#0A0A0A] shadow-sm'
+                          : 'bg-white/70 text-[#0A0A0A] border-[#0A0A0A]/25 hover:border-[#0A0A0A] hover:bg-white'
+                      }`}
+                      style={
+                        active
+                          ? {
+                              backgroundColor: edition.accent,
+                              color: edition.accentInk,
+                            }
+                          : undefined
+                      }
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full shrink-0 border"
+                        style={{
+                          backgroundColor: active ? edition.accentInk : edition.accent,
+                          borderColor: active ? edition.accentInk : 'rgba(10, 10, 10, 0.35)',
+                        }}
+                      />
+                      <span>{edition.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span
+                className="hidden sm:inline-block h-4 w-px bg-[#0A0A0A]/25"
+                aria-hidden="true"
+              />
+
+              {/* Size Selector */}
+              <div
+                role="radiogroup"
+                aria-label="Select US sneaker size"
+                className="flex flex-wrap items-center gap-1 text-xs font-medium tracking-[0.08em]"
+              >
+                {AVAILABLE_SIZES.map((size, idx) => {
+                  const active = size === selectedSize;
+                  return (
+                    <React.Fragment key={size}>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => onSelectSize(size)}
+                        className={`px-2.5 py-1 rounded-md transition-colors duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
+                          active
+                            ? 'bg-[#0A0A0A] text-[var(--k-accent-dark)] font-bold'
+                            : 'text-[#0A0A0A]/80 hover:text-[#0A0A0A] hover:bg-[#0A0A0A]/10'
+                        }`}
+                      >
+                        {idx === 0 ? size : size.replace('US ', '')}
+                      </button>
+                      {idx < AVAILABLE_SIZES.length - 1 && (
+                        <span className="text-[#0A0A0A]/30" aria-hidden="true">/</span>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

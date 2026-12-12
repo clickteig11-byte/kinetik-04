@@ -1,0 +1,39 @@
+{
+  "id": "02-kinetik-footwear",
+  "brand": "KINETIK \u2014 Orbit-04 Footwear",
+  "headline": "WALK LOUDER",
+  "palette": {
+    "studio_offwhite": "#F4F4F0",
+    "acid_lime": "#CCFF00",
+    "pitch_black": "#0A0A0A",
+    "pill_charcoal": "#161616"
+  },
+  "fonts": {
+    "display": "Anton",
+    "mono": "IBM Plex Mono"
+  },
+  "prompt_file": "02-kinetik-footwear/ANTIGRAVITY_PROMPT.md",
+  "reference_image": "02-kinetik-footwear/public/assets/hero-keyframe-ref.jpg",
+  "assets": [
+    {
+      "filename": "hero-keyframe-ref.jpg",
+      "type": "included_reference",
+      "desc": "Approved 16:9 hero mockup showing the floating charcoal pill navbar, edge-to-edge WALK LOUDER display type, and silver/acid-lime sneaker overlapping in front."
+    },
+    {
+      "filename": "sneaker-orbit-hero.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Hyper-detailed metallic silver chrome, technical breathable mesh, and acid-lime (#CCFF00) sole streetwear running sneaker angled dynamically mid-stride at 25 degrees, crisp studio rim lighting, isolated on a pure transparent background with no text and no floor shadow."
+    },
+    {
+      "filename": "sneaker-orbit-heel.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Rear three-quarter view of the same metallic silver chrome, technical mesh, and acid-lime (#CCFF00) sole streetwear sneaker floating dynamically, showing sculpted heel cage and chunky acid-lime outsole lugs, isolated on a pure transparent background with no text."
+    },
+    {
+      "filename": "sole-exploded-plate.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Curved woven carbon fiber propulsion plate and translucent acid-lime shock-absorbing midsole unit from a technical running shoe, floating at a 3D angle in studio lighting, isolated on a pure transparent background with no text."
+    }
+  ]
+}
