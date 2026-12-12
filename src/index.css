@@ -42,21 +42,17 @@ body {
 
 .studio-grid-bg {
   background-color: var(--k-bg);
-  background-image:
-    linear-gradient(to right, var(--k-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--k-grid) 1px, transparent 1px);
-  background-size: 25% 25%;
   transition: background-color 220ms ease;
 }
 
 .hairline-b {
-  border-bottom: 1px solid var(--k-hairline);
+  border-bottom: 1.5px solid var(--k-hairline);
 }
 
 .hairline-t {
-  border-top: 1px solid var(--k-hairline);
+  border-top: 1.5px solid var(--k-hairline);
 }
 
 .hairline-r {
-  border-right: 1px solid var(--k-hairline);
+  border-right: 1.5px solid var(--k-hairline);
 }

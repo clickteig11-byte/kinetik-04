@@ -22,11 +22,26 @@ const Crosshair: React.FC<{ className?: string }> = ({ className = '' }) => (
     className={`w-5 h-5 pointer-events-none transition-colors duration-200 ${className}`}
     style={{ color: 'var(--k-crosshair)' }}
     stroke="currentColor"
-    strokeWidth="1.2"
+    strokeWidth="1.75"
   >
     <line x1="12" y1="2" x2="12" y2="22" />
     <line x1="2" y1="12" x2="22" y2="12" />
   </svg>
+);
+
+const StudioGridLines: React.FC = () => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 grid grid-cols-4 grid-rows-4"
+  >
+    {Array.from({ length: 16 }).map((_, i) => (
+      <div
+        key={i}
+        className="border-r-[1.5px] border-b-[1.5px] transition-colors duration-200"
+        style={{ borderColor: 'var(--k-grid)' }}
+      />
+    ))}
+  </div>
 );
 
 export const HeroStage: React.FC<HeroStageProps> = ({
@@ -105,6 +120,8 @@ export const HeroStage: React.FC<HeroStageProps> = ({
     >
       {/* Sticky Full-Viewport 2.5D Studio Stage */}
       <div className="sticky top-0 h-[100svh] w-full studio-grid-bg overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 pt-24 pb-6 sm:pb-8">
+        <StudioGridLines />
+
         {/* Plane 1: Architectural Grid Registration Crosshairs */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <Crosshair className="absolute top-[24%] left-[24.3%]" />
@@ -115,7 +132,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
         {/* Top Spacer + Micro Coordinate Stamp */}
         <div className="relative z-10 w-full flex justify-end pt-3 sm:pt-4">
-          <p className="text-[11px] sm:text-xs font-medium tracking-[0.12em] text-[#0A0A0A]/80 text-right">
+          <p className="text-[11px] sm:text-xs font-bold tracking-[0.14em] text-[#0A0A0A] text-right tabular-nums">
             SYSTEM 04 // ORBIT ARCHIVE // 47.3763° N, 8.5417° E
           </p>
         </div>
@@ -151,14 +168,14 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
         {/* Plane 4: Bottom HUD Spec Block + Colorway Edition Selector + Size HUD + Reserve CTA */}
         <div className="relative z-30 w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5">
-          <div className="space-y-1 shrink-0">
-            <h2 className="text-sm sm:text-base font-bold tracking-[0.06em] text-[#0A0A0A]">
+          <div className="border-l-[4px] border-[#0A0A0A] pl-3.5 space-y-1 shrink-0">
+            <h2 className="text-sm sm:text-base font-bold tracking-[0.08em] text-[#0A0A0A]">
               KINETIK ORBIT-04
             </h2>
-            <p className="text-[12px] sm:text-xs font-medium tracking-[0.08em] text-[#0A0A0A]/80">
+            <p className="text-[12px] sm:text-xs font-bold tracking-[0.08em] text-[#0A0A0A]/85 tabular-nums">
               LIMITED 500 PAIRS // 310G TECHNICAL SHELL
             </p>
-            <p className="text-[12px] sm:text-xs font-medium tracking-[0.08em] text-[#0A0A0A]/70">
+            <p className="inline-block bg-[var(--k-accent)] text-[var(--k-accent-ink)] border-[1.5px] border-[#0A0A0A] px-2 py-0.5 text-[11px] font-bold tracking-[0.08em]">
               {activeEdition.subSpec}
             </p>
           </div>
@@ -167,12 +184,12 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             <button
               type="button"
               onClick={onReserve}
-              className="bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-xs sm:text-sm tracking-[0.1em] px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl border border-[#0A0A0A] shadow-[0_8px_20px_rgba(10,10,10,0.12)] transition-colors duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+              className="bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-xs sm:text-sm tracking-[0.12em] px-6 sm:px-8 py-3.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[5px_5px_0_#0A0A0A] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#0A0A0A] transition-all duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
             >
               RESERVE PAIR — $185
             </button>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center lg:justify-end gap-2 sm:gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center lg:justify-end gap-2.5 sm:gap-3">
               {/* Studio Colorway / Edition Selector */}
               <div
                 role="radiogroup"
@@ -188,10 +205,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                       role="radio"
                       aria-checked={active}
                       onClick={() => onSelectEdition(edition.id)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-[0.06em] border transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-[11px] font-bold tracking-[0.08em] border-[1.5px] transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
                         active
-                          ? 'border-[#0A0A0A] shadow-sm'
-                          : 'bg-white/70 text-[#0A0A0A] border-[#0A0A0A]/25 hover:border-[#0A0A0A] hover:bg-white'
+                          ? 'border-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A]'
+                          : 'bg-[#F4F4F0]/90 text-[#0A0A0A] border-[#0A0A0A]/45 hover:border-[#0A0A0A] hover:bg-white'
                       }`}
                       style={
                         active
@@ -204,10 +221,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                     >
                       <span
                         aria-hidden="true"
-                        className="w-2 h-2 rounded-full shrink-0 border"
+                        className="w-2.5 h-2.5 rounded-none shrink-0 border-[1.5px]"
                         style={{
                           backgroundColor: active ? edition.accentInk : edition.accent,
-                          borderColor: active ? edition.accentInk : 'rgba(10, 10, 10, 0.35)',
+                          borderColor: active ? edition.accentInk : '#0A0A0A',
                         }}
                       />
                       <span>{edition.label}</span>
@@ -216,38 +233,29 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 })}
               </div>
 
-              <span
-                className="hidden sm:inline-block h-4 w-px bg-[#0A0A0A]/25"
-                aria-hidden="true"
-              />
-
               {/* Size Selector */}
               <div
                 role="radiogroup"
                 aria-label="Select US sneaker size"
-                className="flex flex-wrap items-center gap-1 text-xs font-medium tracking-[0.08em]"
+                className="inline-flex items-center border-[1.5px] border-[#0A0A0A] bg-[#F4F4F0]/95 divide-x-[1.5px] divide-[#0A0A0A] rounded-none text-xs font-bold tracking-[0.08em] shadow-[3px_3px_0_#0A0A0A]"
               >
                 {AVAILABLE_SIZES.map((size, idx) => {
                   const active = size === selectedSize;
                   return (
-                    <React.Fragment key={size}>
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => onSelectSize(size)}
-                        className={`px-2.5 py-1 rounded-md transition-colors duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
-                          active
-                            ? 'bg-[#0A0A0A] text-[var(--k-accent-dark)] font-bold'
-                            : 'text-[#0A0A0A]/80 hover:text-[#0A0A0A] hover:bg-[#0A0A0A]/10'
-                        }`}
-                      >
-                        {idx === 0 ? size : size.replace('US ', '')}
-                      </button>
-                      {idx < AVAILABLE_SIZES.length - 1 && (
-                        <span className="text-[#0A0A0A]/30" aria-hidden="true">/</span>
-                      )}
-                    </React.Fragment>
+                    <button
+                      key={size}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => onSelectSize(size)}
+                      className={`px-3 py-1.5 rounded-none transition-colors duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A] ${
+                        active
+                          ? 'bg-[#0A0A0A] text-[var(--k-accent-dark)]'
+                          : 'text-[#0A0A0A] hover:bg-[var(--k-accent)] hover:text-[var(--k-accent-ink)]'
+                      }`}
+                    >
+                      {idx === 0 ? size : size.replace('US ', '')}
+                    </button>
                   );
                 })}
               </div>

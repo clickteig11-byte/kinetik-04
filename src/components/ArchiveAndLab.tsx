@@ -34,28 +34,28 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-bold tracking-[0.14em] text-[#0A0A0A]/65 mb-2">
+              <p className="text-xs font-bold tracking-[0.14em] text-[#0A0A0A]/75 mb-2">
                 SERIES LEDGER // 2024–2026
               </p>
-              <h2 className="font-anton text-5xl sm:text-6xl uppercase leading-[0.94] text-[#0A0A0A]">
+              <h2 className="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.9] tracking-[-0.015em] text-[#0A0A0A]">
                 ORBIT SERIES ARCHIVE
               </h2>
             </div>
-            <div className="text-xs font-bold tracking-[0.1em] text-[#0A0A0A] tabular-nums">
+            <div className="inline-block bg-[#0A0A0A] text-[var(--k-accent-dark)] border-[1.5px] border-[#0A0A0A] px-3 py-1.5 text-xs font-bold tracking-[0.1em] tabular-nums">
               DROP 04 ALLOCATION: {claimedCount} / 500 CLAIMED
             </div>
           </div>
 
-          <div className="overflow-x-auto border-t border-b border-[#0A0A0A]/20">
+          <div className="overflow-x-auto border-[1.5px] border-[#0A0A0A] bg-[var(--k-bg)]">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#0A0A0A]/20 text-[11px] tracking-[0.12em] text-[#0A0A0A]/60">
-                  <th className="py-4 pr-4 font-bold">SILHOUETTE</th>
+                <tr className="border-b-[1.5px] border-[#0A0A0A] bg-[#0A0A0A]/5 text-[11px] tracking-[0.12em] text-[#0A0A0A]">
+                  <th className="py-4 px-4 font-bold">SILHOUETTE</th>
                   <th className="py-4 px-4 font-bold">YEAR</th>
                   <th className="py-4 px-4 font-bold">MASS</th>
                   <th className="py-4 px-4 font-bold">PROPULSION CORE</th>
                   <th className="py-4 px-4 font-bold">EDITION</th>
-                  <th className="py-4 pl-4 text-right font-bold">STATUS</th>
+                  <th className="py-4 px-4 text-right font-bold">STATUS</th>
                 </tr>
               </thead>
               <tbody>
@@ -64,28 +64,28 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                   return (
                     <tr
                       key={row.model}
-                      className="border-b border-[#0A0A0A]/12 last:border-b-0 transition-colors duration-200"
+                      className="border-b-[1.5px] border-[#0A0A0A]/20 last:border-b-0 transition-colors duration-200"
                       style={
                         isActiveDrop
                           ? { backgroundColor: 'var(--k-tint)' }
                           : undefined
                       }
                     >
-                      <td className="py-4 pr-4 font-bold">
+                      <td className="py-4 px-4 font-bold">
                         {isActiveDrop ? activeEdition.archiveModel : row.model}
                       </td>
                       <td className="py-4 px-4 tabular-nums">{row.year}</td>
                       <td className="py-4 px-4 tabular-nums">{row.mass}</td>
-                      <td className="py-4 px-4 text-[#0A0A0A]/80">
+                      <td className="py-4 px-4 text-[#0A0A0A]/85">
                         {isActiveDrop ? activeEdition.archiveCore : row.core}
                       </td>
                       <td className="py-4 px-4 tabular-nums">{row.edition}</td>
-                      <td className="py-4 pl-4 text-right">
+                      <td className="py-4 px-4 text-right">
                         <span
-                          className={`inline-block text-[11px] font-bold px-2.5 py-1 rounded ${
+                          className={`inline-block text-[11px] font-bold tracking-[0.08em] px-2.5 py-1 rounded-none border-[1.5px] ${
                             isActiveDrop
-                              ? 'bg-[var(--k-accent)] text-[var(--k-accent-ink)] border border-[#0A0A0A]'
-                              : 'bg-[#0A0A0A]/10 text-[#0A0A0A]/70'
+                              ? 'bg-[var(--k-accent)] text-[var(--k-accent-ink)] border-[#0A0A0A] shadow-[2px_2px_0_#0A0A0A]'
+                              : 'bg-transparent text-[#0A0A0A]/75 border-[#0A0A0A]/35'
                           }`}
                         >
                           {row.status}
@@ -99,15 +99,15 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
           </div>
 
           {/* Direct Allocation CTA Strip */}
-          <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#161616] text-[#F4F4F0] flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+          <div className="mt-12 p-6 sm:p-8 rounded-none bg-[#0A0A0A] text-[#F4F4F0] border-[1.5px] border-[#0A0A0A] shadow-[6px_6px_0_var(--k-accent)] flex flex-col xl:flex-row xl:items-center justify-between gap-6">
             <div>
               <div className="text-[11px] font-bold tracking-[0.14em] text-[var(--k-accent-dark)]">
                 FINAL ALLOCATION WINDOW // {activeEdition.label}
               </div>
-              <h3 className="mt-1 font-anton text-3xl sm:text-4xl uppercase">
+              <h3 className="mt-1 font-anton text-3xl sm:text-4xl lg:text-5xl uppercase tracking-[-0.01em]">
                 CLAIM YOUR ORBIT-04 PAIR
               </h3>
-              <p className="mt-1 text-xs text-[#F4F4F0]/75">
+              <p className="mt-1.5 text-xs text-[#F4F4F0]/80">
                 Includes serialized chassis card, quick-toggle spare cords, and zero-cost sizing exchange.
               </p>
             </div>
@@ -117,7 +117,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
               <div
                 role="radiogroup"
                 aria-label="Select archive studio colorway edition"
-                className="flex flex-wrap items-center gap-1 bg-[#0A0A0A] p-1 rounded-xl border border-white/15"
+                className="flex flex-wrap items-center gap-1.5 bg-[#161616] p-1 rounded-none border-[1.5px] border-white/25"
               >
                 {STUDIO_EDITIONS.map((edition) => {
                   const active = edition.id === activeEdition.id;
@@ -128,10 +128,10 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                       role="radio"
                       aria-checked={active}
                       onClick={() => onSelectEdition(edition.id)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold tracking-[0.06em] transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0] ${
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-[11px] font-bold tracking-[0.08em] border-[1.5px] transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0] ${
                         active
-                          ? ''
-                          : 'text-[#F4F4F0]/80 hover:text-[#F4F4F0] hover:bg-white/10'
+                          ? 'border-white/40'
+                          : 'border-transparent text-[#F4F4F0]/85 hover:text-[#F4F4F0] hover:bg-white/10'
                       }`}
                       style={
                         active
@@ -144,10 +144,10 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                     >
                       <span
                         aria-hidden="true"
-                        className="w-2 h-2 rounded-full shrink-0 border"
+                        className="w-2.5 h-2.5 rounded-none shrink-0 border-[1.5px]"
                         style={{
                           backgroundColor: active ? edition.accentInk : edition.accent,
-                          borderColor: active ? edition.accentInk : 'rgba(244, 244, 240, 0.35)',
+                          borderColor: active ? edition.accentInk : 'rgba(244, 244, 240, 0.5)',
                         }}
                       />
                       <span>{edition.label}</span>
@@ -160,7 +160,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                 <div
                   role="radiogroup"
                   aria-label="Select US sneaker size"
-                  className="flex items-center gap-1 bg-[#0A0A0A] p-1 rounded-xl border border-white/15"
+                  className="inline-flex items-center bg-[#161616] rounded-none border-[1.5px] border-white/25 divide-x-[1.5px] divide-white/20"
                 >
                   {AVAILABLE_SIZES.map((s) => {
                     const active = selectedSize === s;
@@ -171,10 +171,10 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                         role="radio"
                         aria-checked={active}
                         onClick={() => onSelectSize(s)}
-                        className={`px-3 py-2 rounded-lg text-xs font-bold transition-colors duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0] ${
+                        className={`px-3.5 py-2.5 rounded-none text-xs font-bold transition-colors duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F4F4F0] ${
                           active
                             ? 'bg-[var(--k-accent)] text-[var(--k-accent-ink)]'
-                            : 'text-[#F4F4F0]/80 hover:text-[#F4F4F0]'
+                            : 'text-[#F4F4F0]/85 hover:text-[#F4F4F0] hover:bg-white/10'
                         }`}
                       >
                         {s.replace('US ', '')}
@@ -186,7 +186,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                 <button
                   type="button"
                   onClick={onReserve}
-                  className="bg-[var(--k-accent)] hover:bg-[#F4F4F0] text-[var(--k-accent-ink)] hover:text-[#0A0A0A] font-bold text-xs sm:text-sm tracking-[0.1em] px-6 py-3.5 rounded-xl transition-colors duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0]"
+                  className="bg-[var(--k-accent)] hover:bg-[#F4F4F0] text-[var(--k-accent-ink)] hover:text-[#0A0A0A] font-bold text-xs sm:text-sm tracking-[0.12em] px-6 py-3 rounded-none border-[1.5px] border-[var(--k-accent)] hover:border-[#F4F4F0] transition-colors duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0]"
                 >
                   RESERVE {selectedSize} — $185
                 </button>

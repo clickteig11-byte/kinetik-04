@@ -17,14 +17,14 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-12 pt-24 pb-16 sm:pt-28 sm:pb-24">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b">
           <div>
-            <p className="text-xs font-bold tracking-[0.14em] text-[#0A0A0A]/65 mb-2">
+            <p className="text-xs font-bold tracking-[0.14em] text-[#0A0A0A]/75 mb-2">
               ZURICH LAB // STRUCTURAL DISSECTION — {activeEdition.label}
             </p>
-            <h2 className="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.94] text-[#0A0A0A]">
+            <h2 className="font-anton text-5xl sm:text-6xl lg:text-8xl uppercase leading-[0.9] tracking-[-0.015em] text-[#0A0A0A]">
               ENGINEERED FOR HARD IMPACT
             </h2>
           </div>
-          <p className="text-xs sm:text-sm leading-relaxed text-[#0A0A0A]/80 max-w-[46ch]">
+          <p className="text-xs sm:text-sm leading-relaxed text-[#0A0A0A]/85 max-w-[46ch]">
             Select any hardware layer below to inspect propulsion geometry, monofilament ventilation, and outsole lug architecture.
           </p>
         </div>
@@ -33,21 +33,34 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
         <div className="grid grid-cols-1 lg:grid-cols-12 hairline-b">
           {/* Left Column: Interactive Angle + Exploded Plate Visuals */}
           <div className="lg:col-span-7 py-10 lg:pr-10 lg:hairline-r flex flex-col gap-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 border border-[var(--k-hairline)] studio-grid-bg">
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 border-[1.5px] border-[#0A0A0A] studio-grid-bg">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 grid grid-cols-4 grid-rows-4"
+              >
+                {Array.from({ length: 16 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="border-r-[1.5px] border-b-[1.5px]"
+                    style={{ borderColor: 'var(--k-grid)' }}
+                  />
+                ))}
+              </div>
+
               <button
                 type="button"
                 onClick={() => setActiveId('mono-mesh')}
-                className="text-left p-5 transition-colors duration-150 border-b sm:border-b-0 sm:border-r border-[var(--k-hairline)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]"
+                className="relative z-10 text-left p-5 transition-colors duration-150 border-b-[1.5px] sm:border-b-0 sm:border-r-[1.5px] border-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]"
                 style={
                   active.image === 'heel'
                     ? { backgroundColor: 'var(--k-tint)' }
                     : undefined
                 }
               >
-                <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.1em] mb-3 min-h-[24px]">
+                <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.1em] mb-3 min-h-[26px]">
                   <span>FIG 01 // HEEL CAGE &amp; LUGS</span>
                   {active.image === 'heel' && (
-                    <span className="bg-[var(--k-accent)] text-[var(--k-accent-ink)] px-2 py-0.5 rounded border border-[#0A0A0A]/25">
+                    <span className="bg-[var(--k-accent)] text-[var(--k-accent-ink)] px-2 py-0.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[2px_2px_0_#0A0A0A]">
                       ACTIVE
                     </span>
                   )}
@@ -65,17 +78,17 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
               <button
                 type="button"
                 onClick={() => setActiveId('carbon-plate')}
-                className="text-left p-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]"
+                className="relative z-10 text-left p-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]"
                 style={
                   active.image === 'sole'
                     ? { backgroundColor: 'var(--k-tint)' }
                     : undefined
                 }
               >
-                <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.1em] mb-3 min-h-[24px]">
+                <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.1em] mb-3 min-h-[26px]">
                   <span>FIG 02 // EXPLODED SOLE UNIT</span>
                   {active.image === 'sole' && (
-                    <span className="bg-[var(--k-accent)] text-[var(--k-accent-ink)] px-2 py-0.5 rounded border border-[#0A0A0A]/25">
+                    <span className="bg-[var(--k-accent)] text-[var(--k-accent-ink)] px-2 py-0.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[2px_2px_0_#0A0A0A]">
                       ACTIVE
                     </span>
                   )}
@@ -102,15 +115,15 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveId(spot.id)}
-                    className={`text-left p-4 rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
+                    className={`text-left p-4 rounded-none border-[1.5px] border-[#0A0A0A] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
                       isSelected
-                        ? 'bg-[#0A0A0A] text-[#F4F4F0] border-[#0A0A0A]'
-                        : 'bg-[var(--k-bg)] text-[#0A0A0A] border-[#0A0A0A]/20 hover:border-[#0A0A0A]'
+                        ? 'bg-[#0A0A0A] text-[#F4F4F0] shadow-[4px_4px_0_var(--k-accent)]'
+                        : 'bg-[var(--k-bg)] text-[#0A0A0A] hover:bg-white'
                     }`}
                   >
                     <div
-                      className={`text-[10px] font-bold tracking-[0.12em] ${
-                        isSelected ? 'text-[var(--k-accent-dark)]' : 'text-[#0A0A0A]/60'
+                      className={`text-[10px] font-bold tracking-[0.12em] tabular-nums ${
+                        isSelected ? 'text-[var(--k-accent-dark)]' : 'text-[#0A0A0A]/65'
                       }`}
                     >
                       {spot.code}
@@ -125,32 +138,32 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
           {/* Right Column: Live Engineering Readout */}
           <div className="lg:col-span-5 py-10 lg:pl-10 flex flex-col justify-between gap-8">
             <div>
-              <span className="inline-block bg-[var(--k-accent)] text-[var(--k-accent-ink)] text-xs font-bold tracking-[0.1em] px-3 py-1 rounded border border-[#0A0A0A]/20">
+              <span className="inline-block bg-[var(--k-accent)] text-[var(--k-accent-ink)] text-xs font-bold tracking-[0.1em] px-3 py-1.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A] tabular-nums">
                 {active.metric}
               </span>
-              <h3 className="mt-4 font-anton text-4xl sm:text-5xl uppercase leading-none text-[#0A0A0A]">
+              <h3 className="mt-5 font-anton text-4xl sm:text-5xl uppercase leading-none text-[#0A0A0A]">
                 {active.title}
               </h3>
-              <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#0A0A0A]/80">
+              <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#0A0A0A]/85">
                 {active.summary}
               </p>
 
-              <dl className="mt-8 border-t border-[#0A0A0A]/15">
+              <dl className="mt-8 border-t-[1.5px] border-[#0A0A0A]">
                 {active.specs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="py-3.5 border-b border-[#0A0A0A]/15 flex items-center justify-between gap-4 text-xs"
+                    className="py-3.5 border-b-[1.5px] border-[#0A0A0A]/25 flex items-center justify-between gap-4 text-xs"
                   >
-                    <dt className="font-bold tracking-[0.1em] text-[#0A0A0A]/60">{spec.label}</dt>
-                    <dd className="font-bold text-[#0A0A0A] text-right">{spec.value}</dd>
+                    <dt className="font-bold tracking-[0.1em] text-[#0A0A0A]/65">{spec.label}</dt>
+                    <dd className="font-bold text-[#0A0A0A] text-right tabular-nums">{spec.value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0A0A0A] text-[#F4F4F0] flex items-center justify-between gap-4 text-xs">
-              <span>WIND-TUNNEL &amp; GRANITE TRACTION VERIFIED</span>
-              <span className="text-[var(--k-accent-dark)] font-bold whitespace-nowrap">ISO-9400 PASS</span>
+            <div className="p-4 rounded-none border-[1.5px] border-[#0A0A0A] bg-[#0A0A0A] text-[#F4F4F0] shadow-[4px_4px_0_var(--k-accent)] flex items-center justify-between gap-4 text-xs">
+              <span className="font-bold tracking-[0.06em]">WIND-TUNNEL &amp; GRANITE TRACTION VERIFIED</span>
+              <span className="text-[var(--k-accent-dark)] font-bold whitespace-nowrap tabular-nums">ISO-9400 PASS</span>
             </div>
           </div>
         </div>
