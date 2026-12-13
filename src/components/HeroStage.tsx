@@ -144,7 +144,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             ref={typeRef}
             className="relative z-10 w-full flex items-center justify-center will-change-transform select-none"
           >
-            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(4.4rem,22vw,6.2rem)] sm:text-[clamp(5.5rem,16.5vw,17.5rem)] leading-[0.86] sm:leading-[0.85] tracking-[-0.02em] text-center sm:whitespace-nowrap">
+            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(4.6rem,24vw,6.4rem)] sm:text-[clamp(5.5rem,16.5vw,17.5rem)] leading-[0.96] sm:leading-[0.85] tracking-[-0.02em] text-center sm:whitespace-nowrap">
               <span className="block sm:inline">WALK </span>
               <span className="block sm:inline">LOUDER</span>
             </h1>
@@ -153,7 +153,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           {/* Plane 3: Foreground Orbit-04 Sneaker Overlapping Front of Letters (z-20) */}
           <div
             ref={shoeRef}
-            className="pointer-events-none absolute z-20 w-[74vw] max-w-[540px] sm:w-[58vw] sm:max-w-[720px] lg:w-[45vw] lg:max-w-[740px] aspect-[4/3] flex items-center justify-center will-change-transform"
+            className="pointer-events-none absolute z-20 w-[64vw] max-w-[300px] sm:w-[58vw] sm:max-w-[720px] lg:w-[45vw] lg:max-w-[740px] aspect-[4/3] flex items-center justify-center will-change-transform"
           >
             <img
               src="/assets/sneaker-orbit-hero.png"

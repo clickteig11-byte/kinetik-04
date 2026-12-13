@@ -167,6 +167,54 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
             </div>
           </div>
         </div>
+
+        {/* Zurich Lab Material & Torsion Rig Editorial Spread */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 pt-10 gap-8 lg:gap-0 items-stretch">
+          <div className="lg:col-span-7 lg:pr-10 lg:hairline-r">
+            <div className="border-[1.5px] border-[#0A0A0A] bg-[var(--k-bg)] shadow-[5px_5px_0_#0A0A0A]">
+              <div className="px-4 py-2.5 border-b-[1.5px] border-[#0A0A0A] flex items-center justify-between gap-4 text-[11px] font-bold tracking-[0.1em] text-[#0A0A0A]">
+                <span>FIG 03 // ZURICH TORSION &amp; GRANITE RIG</span>
+                <span className="tabular-nums text-[#0A0A0A]/70">47.3763° N, 8.5417° E</span>
+              </div>
+              <div className="aspect-[16/9] overflow-hidden bg-[#E8E8E4]">
+                <img
+                  src="/assets/zurich-lab-rig.jpg"
+                  alt="KINETIK Orbit-04 sneaker mounted inside a machined brushed aluminum and poured concrete torsion test rig in the Zurich studio"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 lg:pl-10 flex flex-col justify-between gap-6">
+            <div>
+              <span className="inline-block bg-[#0A0A0A] text-[var(--k-accent-dark)] text-[11px] font-bold tracking-[0.12em] px-2.5 py-1 rounded-none border-[1.5px] border-[#0A0A0A]">
+                RIG-04 // BENCHMARK TELEMETRY
+              </span>
+              <h3 className="mt-4 font-anton text-3xl sm:text-4xl uppercase leading-[0.95] text-[#0A0A0A]">
+                TESTED TO 1,200 KM GRANITE ABRASION
+              </h3>
+              <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#0A0A0A]/85">
+                Every Orbit-04 chassis undergoes multi-axis heel-lock torque and wet alpine granite wear cycles inside our Zurich concrete bay before batch serialization.
+              </p>
+            </div>
+
+            <dl className="border-t-[1.5px] border-[#0A0A0A]">
+              <div className="py-3 border-b-[1.5px] border-[#0A0A0A]/25 flex items-center justify-between gap-4 text-xs">
+                <dt className="font-bold tracking-[0.1em] text-[#0A0A0A]/65">TORSION RIG</dt>
+                <dd className="font-bold text-[#0A0A0A] text-right">CNC 6061-T6 Aluminum</dd>
+              </div>
+              <div className="py-3 border-b-[1.5px] border-[#0A0A0A]/25 flex items-center justify-between gap-4 text-xs">
+                <dt className="font-bold tracking-[0.1em] text-[#0A0A0A]/65">TEST SURFACE</dt>
+                <dd className="font-bold text-[#0A0A0A] text-right">Wet Alpine Granite / Pumice</dd>
+              </div>
+              <div className="py-3 border-b-[1.5px] border-[#0A0A0A]/25 flex items-center justify-between gap-4 text-xs">
+                <dt className="font-bold tracking-[0.1em] text-[#0A0A0A]/65">CYCLE COUNT</dt>
+                <dd className="font-bold text-[#0A0A0A] text-right tabular-nums">500,000 Flex Cycles @ -12°C</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
   );
