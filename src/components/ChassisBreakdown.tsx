@@ -41,7 +41,7 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
                 {Array.from({ length: 16 }).map((_, i) => (
                   <div
                     key={i}
-                    className="border-r-[1.5px] border-b-[1.5px]"
+                    className={`${i % 4 !== 3 ? 'border-r-[1.5px]' : ''} ${i < 12 ? 'border-b-[1.5px]' : ''}`}
                     style={{ borderColor: 'var(--k-grid)' }}
                   />
                 ))}

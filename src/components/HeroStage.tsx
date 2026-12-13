@@ -37,7 +37,7 @@ const StudioGridLines: React.FC = () => (
     {Array.from({ length: 16 }).map((_, i) => (
       <div
         key={i}
-        className="border-r-[1.5px] border-b-[1.5px] transition-colors duration-200"
+        className={`transition-colors duration-200 ${i % 4 !== 3 ? 'border-r-[1.5px]' : ''} ${i < 12 ? 'border-b-[1.5px]' : ''}`}
         style={{ borderColor: 'var(--k-grid)' }}
       />
     ))}
@@ -124,15 +124,15 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
         {/* Plane 1: Architectural Grid Registration Crosshairs */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <Crosshair className="absolute top-[24%] left-[24.3%]" />
-          <Crosshair className="absolute top-[24%] right-[24.3%]" />
-          <Crosshair className="absolute bottom-[34%] sm:bottom-[24%] left-[24.3%]" />
-          <Crosshair className="absolute bottom-[34%] sm:bottom-[24%] right-[24.3%]" />
+          <Crosshair className="absolute top-[25%] left-[25%] -translate-x-1/2 -translate-y-1/2" />
+          <Crosshair className="absolute top-[25%] left-[75%] -translate-x-1/2 -translate-y-1/2" />
+          <Crosshair className="hidden sm:block absolute top-[75%] left-[25%] -translate-x-1/2 -translate-y-1/2" />
+          <Crosshair className="hidden sm:block absolute top-[75%] left-[75%] -translate-x-1/2 -translate-y-1/2" />
         </div>
 
         {/* Top Spacer + Micro Coordinate Stamp */}
         <div className="relative z-10 w-full flex justify-end pt-3 sm:pt-4">
-          <p className="text-[11px] sm:text-xs font-bold tracking-[0.14em] text-[#0A0A0A] text-right tabular-nums">
+          <p className="text-[10px] sm:text-xs font-bold tracking-[0.06em] sm:tracking-[0.14em] text-[#0A0A0A] text-right tabular-nums">
             SYSTEM 04 // ORBIT ARCHIVE // 47.3763° N, 8.5417° E
           </p>
         </div>
@@ -144,7 +144,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             ref={typeRef}
             className="relative z-10 w-full flex items-center justify-center will-change-transform select-none"
           >
-            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(4.6rem,23vw,6.8rem)] sm:text-[clamp(5.5rem,16.5vw,17.5rem)] leading-[0.85] tracking-[-0.02em] text-center sm:whitespace-nowrap">
+            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(4.4rem,22vw,6.2rem)] sm:text-[clamp(5.5rem,16.5vw,17.5rem)] leading-[0.86] sm:leading-[0.85] tracking-[-0.02em] text-center sm:whitespace-nowrap">
               <span className="block sm:inline">WALK </span>
               <span className="block sm:inline">LOUDER</span>
             </h1>
@@ -153,7 +153,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           {/* Plane 3: Foreground Orbit-04 Sneaker Overlapping Front of Letters (z-20) */}
           <div
             ref={shoeRef}
-            className="pointer-events-none absolute z-20 w-[82vw] max-w-[620px] sm:w-[58vw] sm:max-w-[720px] lg:w-[45vw] lg:max-w-[740px] aspect-[4/3] flex items-center justify-center will-change-transform"
+            className="pointer-events-none absolute z-20 w-[74vw] max-w-[540px] sm:w-[58vw] sm:max-w-[720px] lg:w-[45vw] lg:max-w-[740px] aspect-[4/3] flex items-center justify-center will-change-transform"
           >
             <img
               src="/assets/sneaker-orbit-hero.png"
@@ -172,7 +172,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             <h2 className="text-sm sm:text-base font-bold tracking-[0.08em] text-[#0A0A0A]">
               KINETIK ORBIT-04
             </h2>
-            <p className="text-[12px] sm:text-xs font-bold tracking-[0.08em] text-[#0A0A0A]/85 tabular-nums">
+            <p className="text-[11px] sm:text-xs font-bold tracking-[0.05em] sm:tracking-[0.08em] text-[#0A0A0A]/85 tabular-nums">
               LIMITED 500 PAIRS // 310G TECHNICAL SHELL
             </p>
             <p className="inline-block bg-[var(--k-accent)] text-[var(--k-accent-ink)] border-[1.5px] border-[#0A0A0A] px-2 py-0.5 text-[11px] font-bold tracking-[0.08em]">

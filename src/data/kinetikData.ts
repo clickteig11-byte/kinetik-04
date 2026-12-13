@@ -79,7 +79,7 @@ export const STUDIO_EDITIONS: StudioEdition[] = [
     bg: '#F6F2EA',
     accent: '#FF4D1C',
     accentHover: '#E03D10',
-    accentInk: '#F4F4F0',
+    accentInk: '#0A0A0A',
     accentOnDark: '#FF7852',
     gridLine: 'rgba(195, 55, 18, 0.15)',
     hairline: 'rgba(42, 22, 12, 0.28)',
