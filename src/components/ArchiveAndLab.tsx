@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AVAILABLE_SIZES,
   ORBIT_ARCHIVE,
@@ -25,19 +25,71 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
   onReserve,
   claimedCount,
 }) => {
+  const [revealed, setRevealed] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setRevealed(true);
+      return () => observer.disconnect();
+    }
+
+    let rafId = 0;
+    let curOffset = 0;
+
+    const tick = () => {
+      if (ctaRef.current) {
+        const rect = ctaRef.current.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const centerDist = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const target = Math.max(-1, Math.min(1, centerDist)) * -10;
+        curOffset += (target - curOffset) * 0.1;
+        ctaRef.current.style.transform = `translate3d(0, ${curOffset.toFixed(2)}px, 0)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <>
       <section
         id="archive"
-        className="bg-[var(--k-bg)] py-16 sm:py-24 px-5 sm:px-10 lg:px-12 hairline-b transition-colors duration-200"
+        ref={sectionRef}
+        className="bg-[var(--k-bg)] py-16 sm:py-24 px-5 sm:px-10 lg:px-12 hairline-b transition-colors duration-200 overflow-x-clip"
       >
         <div className="max-w-[1400px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div
+            className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 transition-all duration-700 ease-out ${
+              revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+          >
             <div>
               <p className="text-xs font-bold tracking-[0.14em] text-[#0A0A0A]/75 mb-2">
                 SERIES LEDGER // 2024–2026
               </p>
-              <h2 className="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.9] tracking-[-0.015em] text-[#0A0A0A]">
+              <h2 className="font-anton text-6xl sm:text-7xl lg:text-[6.25rem] xl:text-[7rem] uppercase leading-[0.88] tracking-[-0.02em] text-[#0A0A0A]">
                 ORBIT SERIES ARCHIVE
               </h2>
             </div>
@@ -46,7 +98,11 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
             </div>
           </div>
 
-          <div className="overflow-x-auto border-[1.5px] border-[#0A0A0A] bg-[var(--k-bg)]">
+          <div
+            className={`overflow-x-auto border-[1.5px] border-[#0A0A0A] bg-[var(--k-bg)] transition-all duration-700 delay-100 ease-out ${
+              revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="border-b-[1.5px] border-[#0A0A0A] bg-[#0A0A0A]/5 text-[11px] tracking-[0.12em] text-[#0A0A0A]">
@@ -99,15 +155,18 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
           </div>
 
           {/* Direct Allocation CTA Strip */}
-          <div className="mt-12 p-6 sm:p-8 rounded-none bg-[#0A0A0A] text-[#F4F4F0] border-[1.5px] border-[#0A0A0A] shadow-[6px_6px_0_var(--k-accent)] flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+          <div
+            ref={ctaRef}
+            className="mt-12 p-6 sm:p-8 rounded-none bg-[#0A0A0A] text-[#F4F4F0] border-[1.5px] border-[#0A0A0A] shadow-[6px_6px_0_var(--k-accent)] flex flex-col xl:flex-row xl:items-center justify-between gap-6 will-change-transform"
+          >
             <div>
               <div className="text-[11px] font-bold tracking-[0.14em] text-[var(--k-accent-dark)]">
                 FINAL ALLOCATION WINDOW // {activeEdition.label}
               </div>
-              <h3 className="mt-1 font-anton text-3xl sm:text-4xl lg:text-5xl uppercase tracking-[-0.01em]">
+              <h3 className="mt-1 font-anton text-4xl sm:text-5xl lg:text-[3.5rem] uppercase tracking-[-0.01em] leading-[0.92]">
                 CLAIM YOUR ORBIT-04 PAIR
               </h3>
-              <p className="mt-1.5 text-xs text-[#F4F4F0]/80">
+              <p className="mt-2 text-xs text-[#F4F4F0]/80">
                 Includes serialized chassis card, quick-toggle spare cords, and zero-cost sizing exchange.
               </p>
             </div>

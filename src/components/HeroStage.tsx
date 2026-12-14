@@ -83,21 +83,24 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         curProgress += (raw - curProgress) * 0.14;
       }
 
-      // Plane 2: Midground wordmark drifts at 0.4x relative scroll speed
+      // Plane 2: Midground wordmark counter-drifts horizontally & rises subtly on scroll
       if (typeRef.current) {
-        const typeY = -curProgress * 32 + curMY * 8;
-        const typeScale = 1 - curProgress * 0.04;
-        typeRef.current.style.transform = `translate3d(${(curMX * -8).toFixed(2)}px, ${typeY.toFixed(2)}px, 0) scale(${typeScale.toFixed(4)})`;
+        const typeX = -curProgress * 44 + curMX * -10;
+        const typeY = -curProgress * 38 + curMY * 8;
+        const typeScale = 1 - curProgress * 0.045;
+        typeRef.current.style.transform = `translate3d(${typeX.toFixed(2)}px, ${typeY.toFixed(2)}px, 0) scale(${typeScale.toFixed(4)})`;
       }
 
-      // Plane 3: Foreground hero shoe scales & rotates at 0.9x speed + 3D mouse tilt
+      // Plane 3: Foreground hero shoe mid-stride scale, pitch/roll rotation & counter-drift
       if (shoeRef.current) {
-        const shoeY = curProgress * 8 + curMY * 16;
-        const shoeScale = 1 + curProgress * 0.09;
-        const shoeRotZ = -curProgress * 6;
-        const rotY = curMX * 11;
-        const rotX = -curMY * 8;
-        shoeRef.current.style.transform = `perspective(1100px) translate3d(${(curMX * 22).toFixed(2)}px, ${shoeY.toFixed(2)}px, 0) scale(${shoeScale.toFixed(4)}) rotateZ(${shoeRotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        const strideArc = Math.sin(curProgress * Math.PI) * -14;
+        const shoeX = curProgress * 26 + curMX * 24;
+        const shoeY = curProgress * 10 + strideArc + curMY * 16;
+        const shoeScale = 1 + curProgress * 0.16;
+        const shoeRotZ = -curProgress * 8.5;
+        const rotY = -curProgress * 11 + curMX * 11;
+        const rotX = curProgress * 6 - curMY * 8;
+        shoeRef.current.style.transform = `perspective(1100px) translate3d(${shoeX.toFixed(2)}px, ${shoeY.toFixed(2)}px, 0) scale(${shoeScale.toFixed(4)}) rotateZ(${shoeRotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -119,7 +122,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
       className="relative h-[200vh] w-full bg-[var(--k-bg)] hairline-b transition-colors duration-200"
     >
       {/* Sticky Full-Viewport 2.5D Studio Stage */}
-      <div className="sticky top-0 h-[100svh] w-full studio-grid-bg overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 pt-24 pb-6 sm:pb-8">
+      <div className="sticky top-0 h-[100svh] w-full studio-grid-bg overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 pt-20 sm:pt-24 pb-5 sm:pb-8">
         <StudioGridLines />
 
         {/* Plane 1: Architectural Grid Registration Crosshairs */}
@@ -131,20 +134,20 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         </div>
 
         {/* Top Spacer + Micro Coordinate Stamp */}
-        <div className="relative z-10 w-full flex justify-end pt-3 sm:pt-4">
+        <div className="relative z-10 w-full flex justify-end pt-1 sm:pt-2">
           <p className="text-[10px] sm:text-xs font-bold tracking-[0.06em] sm:tracking-[0.14em] text-[#0A0A0A] text-right tabular-nums">
             SYSTEM 04 // ORBIT ARCHIVE // 47.3763° N, 8.5417° E
           </p>
         </div>
 
         {/* Center Stage: Plane 2 Giant Type Behind Plane 3 Foreground Sneaker */}
-        <div className="relative flex-1 flex items-center justify-center my-auto">
+        <div className="relative flex-1 flex items-center justify-center my-auto min-h-0">
           {/* Plane 2: Edge-to-Edge Anton Wordmark (z-10) */}
           <div
             ref={typeRef}
             className="relative z-10 w-full flex items-center justify-center will-change-transform select-none"
           >
-            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(4.6rem,24vw,6.4rem)] sm:text-[clamp(5.5rem,16.5vw,17.5rem)] leading-[0.96] sm:leading-[0.85] tracking-[-0.02em] text-center sm:whitespace-nowrap">
+            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(5.1rem,25vw,7rem)] sm:text-[clamp(5rem,19vw,19.5rem)] leading-[0.86] sm:leading-[0.82] tracking-[-0.025em] text-center sm:whitespace-nowrap">
               <span className="block sm:inline">WALK </span>
               <span className="block sm:inline">LOUDER</span>
             </h1>
@@ -153,7 +156,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           {/* Plane 3: Foreground Orbit-04 Sneaker Overlapping Front of Letters (z-20) */}
           <div
             ref={shoeRef}
-            className="pointer-events-none absolute z-20 w-[64vw] max-w-[300px] sm:w-[58vw] sm:max-w-[720px] lg:w-[45vw] lg:max-w-[740px] aspect-[4/3] flex items-center justify-center will-change-transform"
+            className="pointer-events-none absolute z-20 w-[70vw] max-w-[310px] sm:w-[60vw] sm:max-w-[740px] lg:w-[50vw] lg:max-w-[820px] aspect-[4/3] flex items-center justify-center will-change-transform"
           >
             <img
               src="/assets/sneaker-orbit-hero.png"

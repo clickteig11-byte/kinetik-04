@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StudioEdition, TECH_HOTSPOTS } from '../data/kinetikData';
 
 interface ChassisBreakdownProps {
@@ -7,20 +7,95 @@ interface ChassisBreakdownProps {
 
 export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEdition }) => {
   const [activeId, setActiveId] = useState(TECH_HOTSPOTS[0].id);
+  const [revealed, setRevealed] = useState(false);
   const active = TECH_HOTSPOTS.find((h) => h.id === activeId) ?? TECH_HOTSPOTS[0];
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const heelImgRef = useRef<HTMLImageElement>(null);
+  const soleImgRef = useRef<HTMLImageElement>(null);
+  const rigImgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setRevealed(true);
+      return () => observer.disconnect();
+    }
+
+    let rafId = 0;
+    let curP = 0.5;
+
+    const tick = () => {
+      if (sectionRef.current) {
+        const rect = sectionRef.current.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const total = rect.height + vh;
+        const raw = Math.max(0, Math.min(1, (vh - rect.top) / Math.max(1, total)));
+        curP += (raw - curP) * 0.12;
+
+        // Centered around 0 at mid-section (curP = 0.45)
+        const offset = (curP - 0.45) * 2;
+
+        if (heelImgRef.current) {
+          const y = offset * -14;
+          const rot = offset * -2.5;
+          const sc = 1 + Math.abs(offset) * 0.025;
+          heelImgRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        }
+
+        if (soleImgRef.current) {
+          const y = offset * 18;
+          const rot = offset * 3;
+          const sc = 1 + Math.max(0, -offset) * 0.04;
+          soleImgRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        }
+
+        if (rigImgRef.current) {
+          const y = offset * -18;
+          rigImgRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(1.07)`;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <section
       id="lab"
-      className="bg-[var(--k-bg)] hairline-b scroll-mt-4 transition-colors duration-200"
+      ref={sectionRef}
+      className="bg-[var(--k-bg)] hairline-b scroll-mt-4 transition-colors duration-200 overflow-x-clip"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-12 pt-24 pb-16 sm:pt-28 sm:pb-24">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b">
+        <div
+          className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b transition-all duration-700 ease-out ${
+            revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
+        >
           <div>
             <p className="text-xs font-bold tracking-[0.14em] text-[#0A0A0A]/75 mb-2">
               ZURICH LAB // STRUCTURAL DISSECTION — {activeEdition.label}
             </p>
-            <h2 className="font-anton text-5xl sm:text-6xl lg:text-8xl uppercase leading-[0.9] tracking-[-0.015em] text-[#0A0A0A]">
+            <h2 className="font-anton text-6xl sm:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] uppercase leading-[0.88] tracking-[-0.02em] text-[#0A0A0A]">
               ENGINEERED FOR HARD IMPACT
             </h2>
           </div>
@@ -30,10 +105,14 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
         </div>
 
         {/* Hairline-Divided 2-Column Technical Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 hairline-b">
+        <div
+          className={`grid grid-cols-1 lg:grid-cols-12 hairline-b transition-all duration-700 delay-100 ease-out ${
+            revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           {/* Left Column: Interactive Angle + Exploded Plate Visuals */}
           <div className="lg:col-span-7 py-10 lg:pr-10 lg:hairline-r flex flex-col gap-8">
-            <div className="relative grid grid-cols-1 sm:grid-cols-2 border-[1.5px] border-[#0A0A0A] studio-grid-bg">
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 border-[1.5px] border-[#0A0A0A] studio-grid-bg overflow-hidden">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 grid grid-cols-4 grid-rows-4"
@@ -67,9 +146,10 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
                 </div>
                 <div className="aspect-[4/3] flex items-center justify-center relative">
                   <img
+                    ref={heelImgRef}
                     src="/assets/sneaker-orbit-heel.png"
                     alt="Rear three-quarter view of KINETIK Orbit-04 showing sculpted heel cage and acid-lime outsole lugs"
-                    className="w-full h-full object-contain transition-[filter] duration-200"
+                    className="w-full h-full object-contain will-change-transform transition-[filter] duration-200"
                     style={{ filter: activeEdition.plateFilter }}
                   />
                 </div>
@@ -95,9 +175,10 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
                 </div>
                 <div className="aspect-[4/3] flex items-center justify-center relative">
                   <img
+                    ref={soleImgRef}
                     src="/assets/sole-exploded-plate.png"
                     alt="Exploded 3K carbon fiber propulsion plate above translucent acid-lime midsole unit"
-                    className="w-full h-full object-contain transition-[filter] duration-200"
+                    className="w-full h-full object-contain will-change-transform transition-[filter] duration-200"
                     style={{ filter: activeEdition.plateFilter }}
                   />
                 </div>
@@ -169,7 +250,11 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
         </div>
 
         {/* Zurich Lab Material & Torsion Rig Editorial Spread */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 pt-10 gap-8 lg:gap-0 items-stretch">
+        <div
+          className={`grid grid-cols-1 lg:grid-cols-12 pt-10 gap-8 lg:gap-0 items-stretch transition-all duration-700 delay-200 ease-out ${
+            revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="lg:col-span-7 lg:pr-10 lg:hairline-r">
             <div className="border-[1.5px] border-[#0A0A0A] bg-[var(--k-bg)] shadow-[5px_5px_0_#0A0A0A]">
               <div className="px-4 py-2.5 border-b-[1.5px] border-[#0A0A0A] flex items-center justify-between gap-4 text-[11px] font-bold tracking-[0.1em] text-[#0A0A0A]">
@@ -178,9 +263,10 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
               </div>
               <div className="aspect-[16/9] overflow-hidden bg-[#E8E8E4]">
                 <img
+                  ref={rigImgRef}
                   src="/assets/zurich-lab-rig.jpg"
                   alt="KINETIK Orbit-04 sneaker mounted inside a machined brushed aluminum and poured concrete torsion test rig in the Zurich studio"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover will-change-transform"
                 />
               </div>
             </div>
@@ -191,7 +277,7 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
               <span className="inline-block bg-[#0A0A0A] text-[var(--k-accent-dark)] text-[11px] font-bold tracking-[0.12em] px-2.5 py-1 rounded-none border-[1.5px] border-[#0A0A0A]">
                 RIG-04 // BENCHMARK TELEMETRY
               </span>
-              <h3 className="mt-4 font-anton text-3xl sm:text-4xl uppercase leading-[0.95] text-[#0A0A0A]">
+              <h3 className="mt-4 font-anton text-4xl sm:text-5xl uppercase leading-[0.92] text-[#0A0A0A]">
                 TESTED TO 1,200 KM GRANITE ABRASION
               </h3>
               <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#0A0A0A]/85">
@@ -219,3 +305,4 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
     </section>
   );
 };
+
