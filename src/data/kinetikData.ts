@@ -18,6 +18,7 @@ export interface StudioEdition {
   hairline: string;
   crosshair: string;
   surfaceTint: string;
+  heroImage: string;
   shoeFilter: string;
   plateFilter: string;
   subSpec: string;
@@ -41,6 +42,7 @@ export const STUDIO_EDITIONS: StudioEdition[] = [
     hairline: 'rgba(10, 10, 10, 0.28)',
     crosshair: 'rgba(10, 10, 10, 0.55)',
     surfaceTint: 'rgba(204, 255, 0, 0.28)',
+    heroImage: '/assets/sneaker-orbit-hero.png',
     shoeFilter: 'drop-shadow(0 32px 40px rgba(10, 10, 10, 0.28))',
     plateFilter: 'drop-shadow(0 22px 26px rgba(10, 10, 10, 0.24))',
     subSpec: '01 // HIGH-SPEED TRAIL SYSTEM',
@@ -62,6 +64,7 @@ export const STUDIO_EDITIONS: StudioEdition[] = [
     hairline: 'rgba(15, 35, 80, 0.28)',
     crosshair: 'rgba(37, 99, 235, 0.60)',
     surfaceTint: 'rgba(37, 99, 235, 0.14)',
+    heroImage: '/assets/sneaker-orbit-cobalt.png',
     shoeFilter:
       'drop-shadow(0 0 28px rgba(37, 99, 235, 0.22)) drop-shadow(0 32px 40px rgba(10, 22, 48, 0.26))',
     plateFilter:
@@ -85,6 +88,7 @@ export const STUDIO_EDITIONS: StudioEdition[] = [
     hairline: 'rgba(42, 22, 12, 0.28)',
     crosshair: 'rgba(205, 58, 18, 0.58)',
     surfaceTint: 'rgba(255, 77, 28, 0.14)',
+    heroImage: '/assets/sneaker-orbit-concrete.png',
     shoeFilter:
       'drop-shadow(0 0 28px rgba(255, 77, 28, 0.20)) drop-shadow(0 32px 40px rgba(32, 14, 8, 0.25))',
     plateFilter:

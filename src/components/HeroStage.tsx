@@ -212,8 +212,8 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           >
             <div className="w-full h-full k-shoe-in">
               <img
-                src="/assets/sneaker-orbit-hero.png"
-                alt="KINETIK Orbit-04 metallic chrome and acid-lime running sneaker"
+                src={activeEdition.heroImage}
+                alt={`KINETIK Orbit-04 ${activeEdition.name} running sneaker`}
                 className="w-full h-full object-contain select-none transition-[filter] duration-200"
                 style={{
                   filter: activeEdition.shoeFilter,
