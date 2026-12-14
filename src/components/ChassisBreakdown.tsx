@@ -95,7 +95,7 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
             <p className="text-xs font-bold tracking-[0.14em] text-[#0A0A0A]/75 mb-2">
               ZURICH LAB // STRUCTURAL DISSECTION — {activeEdition.label}
             </p>
-            <h2 className="font-anton text-6xl sm:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] uppercase leading-[0.88] tracking-[-0.02em] text-[#0A0A0A]">
+            <h2 className="font-anton text-[4rem] sm:text-[5rem] lg:text-[6.75rem] xl:text-[7.75rem] uppercase leading-[0.88] tracking-[-0.02em] text-[#0A0A0A]">
               ENGINEERED FOR HARD IMPACT
             </h2>
           </div>

@@ -156,7 +156,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         </div>
 
         {/* Top Row: Scroll Indicator + Micro Coordinate Stamp */}
-        <div className="relative z-10 w-full flex items-center justify-between gap-3 pt-1 sm:pt-2">
+        <div className="relative z-30 w-full flex items-center justify-between gap-3 pt-1 sm:pt-2">
           <button
             type="button"
             onClick={handleScrollToLab}
@@ -185,7 +185,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             ref={typeRef}
             className="relative z-10 w-full flex items-center justify-center will-change-transform select-none"
           >
-            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(5.1rem,25vw,7rem)] sm:text-[clamp(5rem,19vw,19.5rem)] leading-[0.86] sm:leading-[0.82] tracking-[-0.025em] text-center sm:whitespace-nowrap">
+            <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(5.8rem,22vw,22.5rem)] leading-[0.84] sm:leading-[0.8] tracking-[-0.025em] text-center sm:whitespace-nowrap">
               <span className="block sm:inline-block overflow-hidden align-bottom py-[0.03em]">
                 <span
                   className="inline-block k-word-reveal"
