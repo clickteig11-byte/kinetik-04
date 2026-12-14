@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`k-nav-in fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-[var(--k-bg)]/85 backdrop-blur-md border-b-[1.5px] border-[#0A0A0A]/15'
           : 'bg-transparent border-b-[1.5px] border-transparent'
@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <svg
             aria-hidden="true"
             viewBox="0 0 32 32"
-            className="w-5 h-5 sm:w-6 sm:h-6 text-[#0A0A0A] transition-transform duration-200 group-hover:scale-105 shrink-0"
+            className="w-5 h-5 sm:w-6 sm:h-6 text-[#0A0A0A] transition-transform duration-200 k-ease-swiss group-hover:scale-105 group-hover:-rotate-3 shrink-0"
             fill="currentColor"
           >
             <path d="M5 4h7v10l10-10h7L17 16l12 12h-7L12 18v10H5V4z" />
@@ -62,33 +62,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         <ul className="hidden sm:flex items-center gap-8 lg:gap-12 text-[12px] font-bold tracking-[0.16em] text-[#0A0A0A]/80">
-          <li>
-            <button
-              type="button"
-              onClick={() => onScrollTo('drops')}
-              className="hover:text-[#0A0A0A] transition-colors duration-150 py-1 border-b-2 border-transparent hover:border-[#0A0A0A] focus-visible:outline-none focus-visible:border-[#0A0A0A]"
-            >
-              DROPS
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={() => onScrollTo('lab')}
-              className="hover:text-[#0A0A0A] transition-colors duration-150 py-1 border-b-2 border-transparent hover:border-[#0A0A0A] focus-visible:outline-none focus-visible:border-[#0A0A0A]"
-            >
-              LAB
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={() => onScrollTo('archive')}
-              className="hover:text-[#0A0A0A] transition-colors duration-150 py-1 border-b-2 border-transparent hover:border-[#0A0A0A] focus-visible:outline-none focus-visible:border-[#0A0A0A]"
-            >
-              ARCHIVE
-            </button>
-          </li>
+          {(['drops', 'lab', 'archive'] as const).map((target) => (
+            <li key={target}>
+              <button
+                type="button"
+                onClick={() => onScrollTo(target)}
+                className="relative hover:text-[#0A0A0A] transition-colors duration-150 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-[#0A0A0A] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200"
+              >
+                {target.toUpperCase()}
+              </button>
+            </li>
+          ))}
         </ul>
 
         <div className="flex items-center gap-2.5">
@@ -97,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onOpenBag}
               aria-label={`Open reservation bag with ${bagCount} pair`}
-              className="inline-flex items-center gap-1.5 bg-[#0A0A0A] text-[var(--k-accent-dark)] border-[1.5px] border-[#0A0A0A] text-[11px] font-bold px-3 py-1.5 rounded-none shadow-[3px_3px_0_var(--k-accent)] hover:translate-x-[1px] hover:translate-y-[1px] transition-all duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
+              className="inline-flex items-center gap-1.5 bg-[#0A0A0A] text-[var(--k-accent-dark)] border-[1.5px] border-[#0A0A0A] text-[11px] font-bold px-3 py-1.5 rounded-none shadow-[3px_3px_0_var(--k-accent)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_var(--k-accent)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>{bagCount}</span>
@@ -108,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onOpenBag}
             title={`${claimedCount} / 500 Pairs Claimed — ${activeEdition.label}`}
-            className="inline-flex items-center gap-2 bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-[11px] sm:text-xs tracking-[0.1em] px-3.5 sm:px-4 py-1.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0A0A0A] transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
+            className="inline-flex items-center gap-2 bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-[11px] sm:text-xs tracking-[0.1em] px-3.5 sm:px-4 py-1.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0A0A0A] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
           >
             <span
               className="w-2 h-2 rounded-none bg-current transition-colors duration-150"

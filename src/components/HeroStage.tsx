@@ -15,12 +15,15 @@ interface HeroStageProps {
   onReserve: () => void;
 }
 
-const Crosshair: React.FC<{ className?: string }> = ({ className = '' }) => (
+const Crosshair: React.FC<{ className?: string; delay?: string }> = ({
+  className = '',
+  delay = '120ms',
+}) => (
   <svg
     aria-hidden="true"
     viewBox="0 0 24 24"
-    className={`w-5 h-5 pointer-events-none transition-colors duration-200 ${className}`}
-    style={{ color: 'var(--k-crosshair)' }}
+    className={`k-crosshair-in w-5 h-5 pointer-events-none transition-colors duration-200 ${className}`}
+    style={{ color: 'var(--k-crosshair)', animationDelay: delay }}
     stroke="currentColor"
     strokeWidth="1.75"
   >
@@ -30,15 +33,29 @@ const Crosshair: React.FC<{ className?: string }> = ({ className = '' }) => (
 );
 
 const StudioGridLines: React.FC = () => (
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 grid grid-cols-4 grid-rows-4"
-  >
-    {Array.from({ length: 16 }).map((_, i) => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+    {/* 3 Vertical 1.5px Swiss Grid Hairlines */}
+    {['25%', '50%', '75%'].map((pos, idx) => (
       <div
-        key={i}
-        className={`transition-colors duration-200 ${i % 4 !== 3 ? 'border-r-[1.5px]' : ''} ${i < 12 ? 'border-b-[1.5px]' : ''}`}
-        style={{ borderColor: 'var(--k-grid)' }}
+        key={`v-${pos}`}
+        className="k-grid-y absolute top-0 bottom-0 w-[1.5px]"
+        style={{
+          left: pos,
+          backgroundColor: 'var(--k-grid)',
+          animationDelay: `${idx * 45}ms`,
+        }}
+      />
+    ))}
+    {/* 3 Horizontal 1.5px Swiss Grid Hairlines */}
+    {['25%', '50%', '75%'].map((pos, idx) => (
+      <div
+        key={`h-${pos}`}
+        className="k-grid-x absolute left-0 right-0 h-[1.5px]"
+        style={{
+          top: pos,
+          backgroundColor: 'var(--k-grid)',
+          animationDelay: `${idx * 45}ms`,
+        }}
       />
     ))}
   </div>
@@ -115,6 +132,11 @@ export const HeroStage: React.FC<HeroStageProps> = ({
     };
   }, []);
 
+  const handleScrollToLab = () => {
+    const el = document.getElementById('lab');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <section
       id="drops"
@@ -127,15 +149,31 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
         {/* Plane 1: Architectural Grid Registration Crosshairs */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <Crosshair className="absolute top-[25%] left-[25%] -translate-x-1/2 -translate-y-1/2" />
-          <Crosshair className="absolute top-[25%] left-[75%] -translate-x-1/2 -translate-y-1/2" />
-          <Crosshair className="hidden sm:block absolute top-[75%] left-[25%] -translate-x-1/2 -translate-y-1/2" />
-          <Crosshair className="hidden sm:block absolute top-[75%] left-[75%] -translate-x-1/2 -translate-y-1/2" />
+          <Crosshair className="absolute top-[25%] left-[25%]" delay="110ms" />
+          <Crosshair className="absolute top-[25%] left-[75%]" delay="150ms" />
+          <Crosshair className="hidden sm:block absolute top-[75%] left-[25%]" delay="190ms" />
+          <Crosshair className="hidden sm:block absolute top-[75%] left-[75%]" delay="230ms" />
         </div>
 
-        {/* Top Spacer + Micro Coordinate Stamp */}
-        <div className="relative z-10 w-full flex justify-end pt-1 sm:pt-2">
-          <p className="text-[10px] sm:text-xs font-bold tracking-[0.06em] sm:tracking-[0.14em] text-[#0A0A0A] text-right tabular-nums">
+        {/* Top Row: Scroll Indicator + Micro Coordinate Stamp */}
+        <div className="relative z-10 w-full flex items-center justify-between gap-3 pt-1 sm:pt-2">
+          <button
+            type="button"
+            onClick={handleScrollToLab}
+            className="k-hud-in inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-[0.12em] text-[#0A0A0A]/80 hover:text-[#0A0A0A] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] px-1 py-0.5"
+            style={{ animationDelay: '520ms' }}
+          >
+            <span className="hidden sm:inline">SCROLL TO DISSECT</span>
+            <span className="sm:hidden">DISSECT</span>
+            <span className="k-scroll-bob inline-block" aria-hidden="true">
+              ↓
+            </span>
+          </button>
+
+          <p
+            className="k-hud-in text-[10px] sm:text-xs font-bold tracking-[0.06em] sm:tracking-[0.14em] text-[#0A0A0A] text-right tabular-nums"
+            style={{ animationDelay: '260ms' }}
+          >
             SYSTEM 04 // ORBIT ARCHIVE // 47.3763° N, 8.5417° E
           </p>
         </div>
@@ -148,8 +186,22 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             className="relative z-10 w-full flex items-center justify-center will-change-transform select-none"
           >
             <h1 className="font-anton uppercase text-[#0A0A0A] text-[clamp(5.1rem,25vw,7rem)] sm:text-[clamp(5rem,19vw,19.5rem)] leading-[0.86] sm:leading-[0.82] tracking-[-0.025em] text-center sm:whitespace-nowrap">
-              <span className="block sm:inline">WALK </span>
-              <span className="block sm:inline">LOUDER</span>
+              <span className="block sm:inline-block overflow-hidden align-bottom py-[0.03em]">
+                <span
+                  className="inline-block k-word-reveal"
+                  style={{ animationDelay: '140ms' }}
+                >
+                  WALK
+                </span>
+              </span>{' '}
+              <span className="block sm:inline-block overflow-hidden align-bottom py-[0.03em]">
+                <span
+                  className="inline-block k-word-reveal"
+                  style={{ animationDelay: '210ms' }}
+                >
+                  LOUDER
+                </span>
+              </span>
             </h1>
           </div>
 
@@ -158,41 +210,51 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             ref={shoeRef}
             className="pointer-events-none absolute z-20 w-[70vw] max-w-[310px] sm:w-[60vw] sm:max-w-[740px] lg:w-[50vw] lg:max-w-[820px] aspect-[4/3] flex items-center justify-center will-change-transform"
           >
-            <img
-              src="/assets/sneaker-orbit-hero.png"
-              alt="KINETIK Orbit-04 metallic chrome and acid-lime running sneaker"
-              className="w-full h-full object-contain select-none transition-[filter] duration-200"
-              style={{
-                filter: activeEdition.shoeFilter,
-              }}
-            />
+            <div className="w-full h-full k-shoe-in">
+              <img
+                src="/assets/sneaker-orbit-hero.png"
+                alt="KINETIK Orbit-04 metallic chrome and acid-lime running sneaker"
+                className="w-full h-full object-contain select-none transition-[filter] duration-200"
+                style={{
+                  filter: activeEdition.shoeFilter,
+                }}
+              />
+            </div>
           </div>
         </div>
 
         {/* Plane 4: Bottom HUD Spec Block + Colorway Edition Selector + Size HUD + Reserve CTA */}
         <div className="relative z-30 w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5">
-          <div className="border-l-[4px] border-[#0A0A0A] pl-3.5 space-y-1 shrink-0">
+          <div
+            className="k-hud-in border-l-[4px] border-[#0A0A0A] pl-3.5 space-y-1 shrink-0"
+            style={{ animationDelay: '340ms' }}
+          >
             <h2 className="text-sm sm:text-base font-bold tracking-[0.08em] text-[#0A0A0A]">
               KINETIK ORBIT-04
             </h2>
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.05em] sm:tracking-[0.08em] text-[#0A0A0A]/85 tabular-nums">
               LIMITED 500 PAIRS // 310G TECHNICAL SHELL
             </p>
-            <p className="inline-block bg-[var(--k-accent)] text-[var(--k-accent-ink)] border-[1.5px] border-[#0A0A0A] px-2 py-0.5 text-[11px] font-bold tracking-[0.08em]">
+            <p className="inline-block bg-[var(--k-accent)] text-[var(--k-accent-ink)] border-[1.5px] border-[#0A0A0A] px-2 py-0.5 text-[11px] font-bold tracking-[0.08em] transition-colors duration-200">
               {activeEdition.subSpec}
             </p>
           </div>
 
           <div className="flex flex-col items-start lg:items-end gap-2.5 sm:gap-3">
-            <button
-              type="button"
-              onClick={onReserve}
-              className="bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-xs sm:text-sm tracking-[0.12em] px-6 sm:px-8 py-3.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[5px_5px_0_#0A0A0A] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#0A0A0A] transition-all duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
-            >
-              RESERVE PAIR — $185
-            </button>
+            <div className="k-hud-in" style={{ animationDelay: '400ms' }}>
+              <button
+                type="button"
+                onClick={onReserve}
+                className="bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-xs sm:text-sm tracking-[0.12em] px-6 sm:px-8 py-3.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[5px_5px_0_#0A0A0A] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#0A0A0A] active:translate-x-[4px] active:translate-y-[4px] active:shadow-[1px_1px_0_#0A0A0A] transition-all duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+              >
+                RESERVE PAIR — $185
+              </button>
+            </div>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center lg:justify-end gap-2.5 sm:gap-3">
+            <div
+              className="k-hud-in flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center lg:justify-end gap-2.5 sm:gap-3"
+              style={{ animationDelay: '460ms' }}
+            >
               {/* Studio Colorway / Edition Selector */}
               <div
                 role="radiogroup"
@@ -208,10 +270,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                       role="radio"
                       aria-checked={active}
                       onClick={() => onSelectEdition(edition.id)}
-                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-[11px] font-bold tracking-[0.08em] border-[1.5px] transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-[11px] font-bold tracking-[0.08em] border-[1.5px] transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] active:translate-y-[1px] ${
                         active
                           ? 'border-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A]'
-                          : 'bg-[#F4F4F0]/90 text-[#0A0A0A] border-[#0A0A0A]/45 hover:border-[#0A0A0A] hover:bg-white'
+                          : 'bg-[#F4F4F0]/90 text-[#0A0A0A] border-[#0A0A0A]/45 hover:border-[#0A0A0A] hover:bg-white hover:-translate-y-[1px]'
                       }`}
                       style={
                         active
@@ -224,7 +286,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                     >
                       <span
                         aria-hidden="true"
-                        className="w-2.5 h-2.5 rounded-none shrink-0 border-[1.5px]"
+                        className="w-2.5 h-2.5 rounded-none shrink-0 border-[1.5px] transition-colors duration-150"
                         style={{
                           backgroundColor: active ? edition.accentInk : edition.accent,
                           borderColor: active ? edition.accentInk : '#0A0A0A',
@@ -251,7 +313,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                       role="radio"
                       aria-checked={active}
                       onClick={() => onSelectSize(size)}
-                      className={`px-3 py-1.5 rounded-none transition-colors duration-150 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A] ${
+                      className={`px-3 py-1.5 rounded-none transition-colors duration-150 tabular-nums active:bg-[#0A0A0A] active:text-[var(--k-accent-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A] ${
                         active
                           ? 'bg-[#0A0A0A] text-[var(--k-accent-dark)]'
                           : 'text-[#0A0A0A] hover:bg-[var(--k-accent)] hover:text-[var(--k-accent-ink)]'

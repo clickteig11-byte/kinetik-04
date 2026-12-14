@@ -58,11 +58,11 @@ export const ReservationDrawer: React.FC<ReservationDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Drop 04 Reservation Bag"
-      className="fixed inset-0 z-50 bg-[#0A0A0A]/55 backdrop-blur-sm flex justify-end"
+      className="k-backdrop-in fixed inset-0 z-50 bg-[#0A0A0A]/55 backdrop-blur-sm flex justify-end"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md h-full bg-[var(--k-bg)] border-l-[1.5px] border-[#0A0A0A] flex flex-col justify-between p-6 overflow-y-auto transition-colors duration-200"
+        className="k-drawer-in w-full max-w-md h-full bg-[var(--k-bg)] border-l-[1.5px] border-[#0A0A0A] flex flex-col justify-between p-6 overflow-y-auto transition-colors duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
@@ -240,7 +240,7 @@ export const ReservationDrawer: React.FC<ReservationDrawerProps> = ({
 
             <button
               type="submit"
-              className="w-full bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-xs tracking-[0.12em] py-4 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[4px_4px_0_#0A0A0A] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
+              className="w-full bg-[var(--k-accent)] hover:bg-[#0A0A0A] text-[var(--k-accent-ink)] hover:text-[var(--k-accent-dark)] font-bold text-xs tracking-[0.12em] py-4 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[4px_4px_0_#0A0A0A] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0_#0A0A0A] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
             >
               CONFIRM DROP 04 RESERVATION →
             </button>

@@ -87,7 +87,7 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-12 pt-24 pb-16 sm:pt-28 sm:pb-24">
         <div
-          className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b transition-all duration-700 ease-out ${
+          className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b transition-all duration-700 k-ease-swiss ${
             revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
@@ -106,7 +106,7 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
 
         {/* Hairline-Divided 2-Column Technical Showcase */}
         <div
-          className={`grid grid-cols-1 lg:grid-cols-12 hairline-b transition-all duration-700 delay-100 ease-out ${
+          className={`grid grid-cols-1 lg:grid-cols-12 hairline-b transition-all duration-700 delay-100 k-ease-swiss ${
             revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -129,7 +129,9 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
               <button
                 type="button"
                 onClick={() => setActiveId('mono-mesh')}
-                className="relative z-10 text-left p-5 transition-colors duration-150 border-b-[1.5px] sm:border-b-0 sm:border-r-[1.5px] border-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]"
+                className={`relative z-10 text-left p-5 transition-colors duration-150 border-b-[1.5px] sm:border-b-0 sm:border-r-[1.5px] border-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A] ${
+                  active.image !== 'heel' ? 'hover:bg-white/45' : ''
+                }`}
                 style={
                   active.image === 'heel'
                     ? { backgroundColor: 'var(--k-tint)' }
@@ -158,7 +160,9 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
               <button
                 type="button"
                 onClick={() => setActiveId('carbon-plate')}
-                className="relative z-10 text-left p-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]"
+                className={`relative z-10 text-left p-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A] ${
+                  active.image !== 'sole' ? 'hover:bg-white/45' : ''
+                }`}
                 style={
                   active.image === 'sole'
                     ? { backgroundColor: 'var(--k-tint)' }
@@ -196,10 +200,10 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveId(spot.id)}
-                    className={`text-left p-4 rounded-none border-[1.5px] border-[#0A0A0A] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] ${
+                    className={`text-left p-4 rounded-none border-[1.5px] border-[#0A0A0A] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] active:translate-y-[1px] ${
                       isSelected
                         ? 'bg-[#0A0A0A] text-[#F4F4F0] shadow-[4px_4px_0_var(--k-accent)]'
-                        : 'bg-[var(--k-bg)] text-[#0A0A0A] hover:bg-white'
+                        : 'bg-[var(--k-bg)] text-[#0A0A0A] hover:bg-white hover:-translate-y-[1px] hover:shadow-[3px_3px_0_#0A0A0A]'
                     }`}
                   >
                     <div
@@ -218,7 +222,7 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
 
           {/* Right Column: Live Engineering Readout */}
           <div className="lg:col-span-5 py-10 lg:pl-10 flex flex-col justify-between gap-8">
-            <div>
+            <div key={active.id} className="k-telemetry-swap">
               <span className="inline-block bg-[var(--k-accent)] text-[var(--k-accent-ink)] text-xs font-bold tracking-[0.1em] px-3 py-1.5 rounded-none border-[1.5px] border-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A] tabular-nums">
                 {active.metric}
               </span>
@@ -251,7 +255,7 @@ export const ChassisBreakdown: React.FC<ChassisBreakdownProps> = ({ activeEditio
 
         {/* Zurich Lab Material & Torsion Rig Editorial Spread */}
         <div
-          className={`grid grid-cols-1 lg:grid-cols-12 pt-10 gap-8 lg:gap-0 items-stretch transition-all duration-700 delay-200 ease-out ${
+          className={`grid grid-cols-1 lg:grid-cols-12 pt-10 gap-8 lg:gap-0 items-stretch transition-all duration-700 delay-200 k-ease-swiss ${
             revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >

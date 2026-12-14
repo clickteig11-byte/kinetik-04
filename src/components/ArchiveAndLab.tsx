@@ -81,7 +81,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
       >
         <div className="max-w-[1400px] mx-auto">
           <div
-            className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 transition-all duration-700 ease-out ${
+            className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 transition-all duration-700 k-ease-swiss ${
               revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
@@ -99,7 +99,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
           </div>
 
           <div
-            className={`overflow-x-auto border-[1.5px] border-[#0A0A0A] bg-[var(--k-bg)] transition-all duration-700 delay-100 ease-out ${
+            className={`overflow-x-auto border-[1.5px] border-[#0A0A0A] bg-[var(--k-bg)] transition-all duration-700 delay-100 k-ease-swiss ${
               revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
@@ -115,17 +115,18 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                 </tr>
               </thead>
               <tbody>
-                {ORBIT_ARCHIVE.map((row) => {
+                {ORBIT_ARCHIVE.map((row, idx) => {
                   const isActiveDrop = row.status === 'ACTIVE DROP';
                   return (
                     <tr
                       key={row.model}
-                      className="border-b-[1.5px] border-[#0A0A0A]/20 last:border-b-0 transition-colors duration-200"
-                      style={
-                        isActiveDrop
-                          ? { backgroundColor: 'var(--k-tint)' }
-                          : undefined
-                      }
+                      className={`border-b-[1.5px] border-[#0A0A0A]/20 last:border-b-0 transition-all duration-500 k-ease-swiss ${
+                        isActiveDrop ? '' : 'hover:bg-[#0A0A0A]/[0.03]'
+                      } ${revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
+                      style={{
+                        ...(isActiveDrop ? { backgroundColor: 'var(--k-tint)' } : undefined),
+                        transitionDelay: revealed ? `${idx * 45}ms` : '0ms',
+                      }}
                     >
                       <td className="py-4 px-4 font-bold">
                         {isActiveDrop ? activeEdition.archiveModel : row.model}
@@ -187,7 +188,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                       role="radio"
                       aria-checked={active}
                       onClick={() => onSelectEdition(edition.id)}
-                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-[11px] font-bold tracking-[0.08em] border-[1.5px] transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0] ${
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-[11px] font-bold tracking-[0.08em] border-[1.5px] transition-all duration-150 whitespace-nowrap active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0] ${
                         active
                           ? 'border-white/40'
                           : 'border-transparent text-[#F4F4F0]/85 hover:text-[#F4F4F0] hover:bg-white/10'
@@ -245,7 +246,7 @@ export const ArchiveSection: React.FC<ArchiveSectionProps> = ({
                 <button
                   type="button"
                   onClick={onReserve}
-                  className="bg-[var(--k-accent)] hover:bg-[#F4F4F0] text-[var(--k-accent-ink)] hover:text-[#0A0A0A] font-bold text-xs sm:text-sm tracking-[0.12em] px-6 py-3 rounded-none border-[1.5px] border-[var(--k-accent)] hover:border-[#F4F4F0] transition-colors duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0]"
+                  className="bg-[var(--k-accent)] hover:bg-[#F4F4F0] text-[var(--k-accent-ink)] hover:text-[#0A0A0A] font-bold text-xs sm:text-sm tracking-[0.12em] px-6 py-3 rounded-none border-[1.5px] border-[var(--k-accent)] hover:border-[#F4F4F0] active:translate-y-[1px] transition-all duration-150 whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F0]"
                 >
                   RESERVE {selectedSize} — $185
                 </button>
